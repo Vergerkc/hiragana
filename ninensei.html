@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2年生">
+<meta name="robots" content="noindex,nofollow">
+<title>2年生の べんきょう</title>
+<style>
+  :root{
+    --bg:#fff8e7; --ink:#4a3728; --red:#ef6b5a; --blue:#4aa8d8; --green:#6bbf59; --yellow:#ffd166; --purple:#9b7fd1; --card:#ffffff;
+    --kana:"Klee","クレー","Klee One","UD デジタル 教科書体 NK-R","Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN",sans-serif;
+    --ui:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN","Hiragino Sans",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--ui);
+    -webkit-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior:none}
+  body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px}
+  header h1{margin:0;font-size:22px;letter-spacing:.05em}
+  #stars{font-size:18px;font-weight:bold;background:var(--card);border-radius:999px;padding:6px 14px;box-shadow:0 2px 0 #e8dcc0}
+  main{flex:1;min-height:0;position:relative}
+  section{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:4px 14px 14px;overflow-y:auto}
+  section.on{display:flex}
+  .btn{border:0;border-radius:16px;padding:14px 20px;font:bold 20px var(--ui);color:#fff;background:var(--blue);box-shadow:0 4px 0 rgba(0,0,0,.15);min-width:110px}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+  .btn.gray{background:#b9ab97} .btn.green{background:var(--green)} .btn.red{background:var(--red)}
+
+  /* えらぶ */
+  .lead{font-size:16px;margin:2px 0 10px;text-align:center;line-height:1.6}
+  .grp{width:100%;max-width:560px;font:bold 17px var(--ui);margin:10px 0 6px}
+  .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:560px}
+  .menu button{border:0;border-radius:18px;padding:14px 8px;min-height:74px;font:bold 19px var(--ui);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);line-height:1.3}
+  .menu button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.15)}
+  .menu button small{display:block;font-size:13px;font-weight:normal;opacity:.95}
+  .c1{background:var(--blue)} .c2{background:var(--green)} .c3{background:var(--red)} .c4{background:var(--purple)} .c5{background:#e9a23b}
+  .menu .wide{grid-column:1/-1}
+
+  /* もんだい */
+  #qtop{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:560px;margin-bottom:8px}
+  #qno{font:bold 20px var(--ui);background:var(--yellow);border-radius:999px;padding:6px 16px}
+  #qname{font:bold 16px var(--ui)}
+  #qcard{flex:1;width:100%;max-width:560px;background:var(--card);border-radius:24px;box-shadow:0 4px 0 #e8dcc0;padding:16px 14px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:240px}
+  #qhow{font-size:16px;color:#8a715c;margin-bottom:12px;line-height:1.5}
+  #qbody{font:bold 30px/1.7 var(--ui);word-break:keep-all;overflow-wrap:anywhere}
+  #qbody.big{font-size:46px}
+  #qbody.text{font-size:24px;text-align:left}
+  #qbody.kj{font:bold 32px/1.8 var(--kana)}
+  #qbody u{text-decoration:none;color:var(--red);border-bottom:4px solid var(--red);padding-bottom:1px}
+  #qbody .kk{color:var(--red)}
+  .box{display:inline-block;min-width:1.4em;height:1.25em;border:3px solid var(--blue);border-radius:8px;vertical-align:-0.2em;margin:0 .1em}
+  table.hissan{border-collapse:collapse;margin:0 auto;font:bold 54px/1.25 var(--ui)}
+  table.hissan td{width:.8em;text-align:center;padding:0}
+  table.hissan tr.ln td{border-bottom:5px solid var(--ink)}
+  table.hissan tr.sp td{height:1.25em}
+  #qnote{margin-top:14px;font-size:16px;color:#8a715c}
+  .row{display:flex;gap:10px;justify-content:center;width:100%;max-width:560px;margin-top:12px}
+  .row .btn{flex:1}
+
+  /* 答えあわせ */
+  #alist{width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px}
+  .ans{background:var(--card);border-radius:16px;box-shadow:0 3px 0 #e8dcc0;padding:10px 12px;display:flex;align-items:center;gap:10px}
+  .ans .n{font:bold 18px var(--ui);background:var(--yellow);border-radius:999px;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+  .ans .t{flex:1;min-width:0}
+  .ans .q{font-size:14px;color:#8a715c;line-height:1.5}
+  .ans .a{font:bold 22px/1.5 var(--ui);color:var(--red)}
+  .ans .a.kj{font:bold 28px/1.4 var(--kana)}
+  .ans .a.hide{color:transparent;background:#f1e7d2;border-radius:8px}
+  .ans .m{border:3px solid #d9ccb3;background:#fff;border-radius:999px;width:48px;height:48px;font-size:26px;line-height:1;color:#d9ccb3;font-weight:bold}
+  .ans .m.ok{border-color:var(--red);color:var(--red)}
+  #score{font:bold 22px var(--ui);margin:10px 0 2px}
+  svg.clock{width:min(60vw,230px);height:auto}
+</style>
+</head>
+<body>
+<header><h1>2年生の べんきょう</h1><div id="stars">⭐ 0</div></header>
+<main>
+  <section id="home" class="on">
+    <p class="lead">やりたい べんきょうを えらぼう。<br>もんだいは 10もん。答えは 紙に 書いてね。</p>
+    <div class="grp">算数</div>
+    <div class="menu">
+      <button class="c1" data-k="tashi">たし算の ひっ算</button>
+      <button class="c1" data-k="hiki">ひき算の ひっ算</button>
+      <button class="c2" data-k="kuku">九九</button>
+      <button class="c2" data-k="ana">九九<small>□に 入る 数</small></button>
+      <button class="c5" data-k="ookii">大きい 数</button>
+      <button class="c5" data-k="tokei">時こくと 時間</button>
+      <button class="c4" data-k="nagasa">長さ・かさ</button>
+      <button class="c4" data-k="bunsho">文しょうだい</button>
+    </div>
+    <div class="grp">国語</div>
+    <div class="menu">
+      <button class="c3" data-k="yomi">かん字の 読み</button>
+      <button class="c3" data-k="kaki">かん字の 書き</button>
+    </div>
+    <div class="grp">まとめ</div>
+    <div class="menu">
+      <button class="c1 wide" data-k="mix">ぜんぶ まぜて 10もん</button>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <div id="qtop"><div id="qno"></div><div id="qname"></div></div>
+    <div id="qcard"><div id="qhow"></div><div id="qbody"></div><div id="qnote"></div></div>
+    <div class="row"><button class="btn gray" id="prev">もどる</button><button class="btn" id="next">つぎへ</button></div>
+    <div class="row"><button class="btn gray" id="quit" style="font-size:16px;padding:10px">やめる</button></div>
+  </section>
+
+  <section id="check">
+    <p class="lead">答えあわせを しよう。<br>あって いたら 丸を おしてね。</p>
+    <div class="row" style="margin:0 0 10px"><button class="btn red" id="show">答えを 見る</button></div>
+    <div id="alist"></div>
+    <div id="score"></div>
+    <div class="row"><button class="btn green" id="again">もう 1回</button><button class="btn" id="tohome">おわる</button></div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1));};
+var pick=function(a){return a[R(0,a.length-1)];};
+var BOX='<span class="box"></span>';
+
+function hissan(a,b,op){
+  var w=Math.max(String(a).length,String(b).length,String(op==="+"?a+b:a).length);
+  function cells(n,lead){var s=String(n),o="";for(var i=0;i<w-s.length;i++)o+="<td></td>";for(var j=0;j<s.length;j++)o+="<td>"+s[j]+"</td>";return "<td>"+(lead||"")+"</td>"+o;}
+  return '<table class="hissan"><tr>'+cells(a)+'</tr><tr class="ln">'+cells(b,op==="+"?"＋":"−")+'</tr><tr class="sp"><td></td></tr></table>';
+}
+
+var G={};
+G.tashi=function(){
+  var t=R(1,10),a,b;
+  if(t<=3){a=R(11,58);b=R(11,99-a>40?40:99-a);}           /* くり上がり なしも まざる */
+  else if(t<=7){do{a=R(15,79);b=R(12,99-a);}while((a%10)+(b%10)<10||a+b>99);} /* 一のくらいが くり上がる */
+  else {a=R(45,98);b=R(25,98);}                           /* 百のくらいへ くり上がる */
+  return {cls:"",how:"ひっ算で 計算しよう",q:hissan(a,b,"+"),qs:a+"＋"+b,a:String(a+b)};
+};
+G.hiki=function(){
+  var t=R(1,10),a,b;
+  if(t<=3){a=R(25,99);b=R(11,a-1);}
+  else if(t<=7){do{a=R(31,98);b=R(12,a-3);}while((a%10)>=(b%10));} /* くり下がり */
+  else {a=R(101,158);b=R(25,98);}
+  return {cls:"",how:"ひっ算で 計算しよう",q:hissan(a,b,"-"),qs:a+"−"+b,a:String(a-b)};
+};
+G.kuku=function(){
+  var a=R(2,9),b=R(2,9);
+  return {cls:"big",how:"九九の 答えを 書こう",q:a+"×"+b+"＝",qs:a+"×"+b,a:String(a*b)};
+};
+G.ana=function(){
+  var a=R(2,9),b=R(2,9),s=R(0,1);
+  var q=s? a+"×"+BOX+"＝"+(a*b) : BOX+"×"+b+"＝"+(a*b);
+  var qs=s? a+"×□＝"+(a*b) : "□×"+b+"＝"+(a*b);
+  return {cls:"big",how:"□に 入る 数を 書こう",q:q,qs:qs,a:String(s?b:a)};
+};
+G.ookii=function(){
+  var t=R(1,7),h,j,i,n,d,a,b;
+  if(t===1){h=R(1,9);j=R(0,9);i=R(0,9);
+    return T("100を "+h+"こ、10を "+j+"こ、1を "+i+"こ あわせた 数は いくつですか。",String(h*100+j*10+i));}
+  if(t===2){n=R(11,99);return T("10を "+n+"こ あつめた 数は いくつですか。",String(n*10));}
+  if(t===3){n=pick([199,299,399,499,599,699,799,899,999,R(100,998)]);return T(n+"より 1 大きい 数は いくつですか。",String(n+1));}
+  if(t===4){n=pick([200,300,400,500,600,700,800,900,1000,R(101,999)]);return T(n+"より 1 小さい 数は いくつですか。",String(n-1));}
+  if(t===5){do{a=R(100,999);b=R(100,999);}while(a===b);return T("どちらが 大きいですか。大きい ほうを 書こう。<br>"+a+"　と　"+b,String(Math.max(a,b)));}
+  if(t===6){d=pick([10,50,100]);a=R(1,6)*d;
+    return T("□に 入る 数を 書こう。<br>"+a+" → "+(a+d)+" → "+BOX+" → "+(a+3*d),String(a+2*d),a+"→"+(a+d)+"→□→"+(a+3*d));}
+  n=R(2,9)*100;d=R(1,9)*100;if(n+d>1000)d=1000-n;
+  return T(n+"＋"+d+"＝",String(n+d));
+};
+function T(q,a,qs){return {cls:"text",how:"",q:q,qs:qs||q.replace(/<br>/g," ").replace(/<[^>]+>/g,"□"),a:a};}
+
+function clock(h,m){
+  var s='<svg class="clock" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#4a3728" stroke-width="6"/>';
+  for(var i=0;i<60;i++){var an=i*6*Math.PI/180,r1=i%5===0?80:86;
+    s+='<line x1="'+(100+r1*Math.sin(an)).toFixed(1)+'" y1="'+(100-r1*Math.cos(an)).toFixed(1)+'" x2="'+(100+90*Math.sin(an)).toFixed(1)+'" y2="'+(100-90*Math.cos(an)).toFixed(1)+'" stroke="#4a3728" stroke-width="'+(i%5===0?3:1)+'"/>';}
+  for(var k=1;k<=12;k++){var a2=k*30*Math.PI/180;
+    s+='<text x="'+(100+66*Math.sin(a2)).toFixed(1)+'" y="'+(100-66*Math.cos(a2)+7).toFixed(1)+'" text-anchor="middle" font-size="20" font-weight="bold" fill="#4a3728">'+k+'</text>';}
+  var ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
+  s+='<line x1="100" y1="100" x2="'+(100+44*Math.sin(ha)).toFixed(1)+'" y2="'+(100-44*Math.cos(ha)).toFixed(1)+'" stroke="#ef6b5a" stroke-width="8" stroke-linecap="round"/>';
+  s+='<line x1="100" y1="100" x2="'+(100+74*Math.sin(ma)).toFixed(1)+'" y2="'+(100-74*Math.cos(ma)).toFixed(1)+'" stroke="#4aa8d8" stroke-width="5" stroke-linecap="round"/>';
+  return s+'<circle cx="100" cy="100" r="6" fill="#4a3728"/></svg>';
+}
+function hm(h,m){return h+"時"+(m?m+"分":"");}
+G.tokei=function(){
+  var t=R(1,8),h,m,d,a,b,x;
+  if(t<=2){h=R(1,12);m=t===1?R(0,11)*5:R(1,59);
+    return {cls:"",how:"この 時計は 何時何分ですか",q:clock(h,m),qs:"時計を 読む",a:hm(h,m)};}
+  if(t===3){h=R(1,11);m=R(1,8)*5;d=pick([10,15,20]);if(m+d>=60)m=60-d-5;
+    return T(hm(h,m)+"の "+d+"分後は 何時何分ですか。",hm(h,m+d));}
+  if(t===4){h=R(2,11);m=R(4,11)*5;d=pick([10,15,20]);
+    return T(hm(h,m)+"の "+d+"分前は 何時何分ですか。",hm(h,m-d));}
+  if(t===5){a=R(7,11);b=R(1,5);
+    return T("午前"+a+"時から 午後"+b+"時までは 何時間ですか。",(12-a+b)+"時間");}
+  if(t===6){x=R(1,2);m=R(1,5)*10;
+    return T(x+"時間"+m+"分＝"+BOX+"分",String(x*60+m)+"分",x+"時間"+m+"分＝□分");}
+  if(t===7){m=pick([70,80,90,100,110,130,150]);
+    return T(m+"分＝"+BOX+"時間"+BOX+"分",Math.floor(m/60)+"時間"+(m%60)+"分",m+"分＝□時間□分");}
+  x=pick([["1時間＝"+BOX+"分","60分","1時間＝□分"],["1日＝"+BOX+"時間","24時間","1日＝□時間"],["午前は "+BOX+"時間 あります。","12時間","午前は □時間"]]);
+  return T(x[0],x[1],x[2]);
+};
+G.nagasa=function(){
+  var t=R(1,10),a,b,c,d;
+  if(t===1){a=R(2,15);return T(a+"cm＝"+BOX+"mm",(a*10)+"mm",a+"cm＝□mm");}
+  if(t===2){a=R(1,12);b=R(1,9);return T(a+"cm"+b+"mm＝"+BOX+"mm",(a*10+b)+"mm",a+"cm"+b+"mm＝□mm");}
+  if(t===3){a=R(1,12);b=R(1,9);return T((a*10+b)+"mm＝"+BOX+"cm"+BOX+"mm",a+"cm"+b+"mm",(a*10+b)+"mm＝□cm□mm");}
+  if(t===4){a=R(1,9);return T(a+"m＝"+BOX+"cm",(a*100)+"cm",a+"m＝□cm");}
+  if(t===5){a=R(1,4);b=R(1,19)*5;return T((a*100+b)+"cm＝"+BOX+"m"+BOX+"cm",a+"m"+b+"cm",(a*100+b)+"cm＝□m□cm");}
+  if(t===6){a=R(1,6);b=R(1,8);c=R(1,6);d=R(1,9-b);
+    return T(a+"cm"+b+"mm＋"+c+"cm"+d+"mm＝",(a+c)+"cm"+(b+d)+"mm");}
+  if(t===7){a=R(1,9);return T(a+"L＝"+BOX+"dL",(a*10)+"dL",a+"L＝□dL");}
+  if(t===8){a=R(1,5);b=R(1,9);return T(a+"L"+b+"dL＝"+BOX+"dL",(a*10+b)+"dL",a+"L"+b+"dL＝□dL");}
+  if(t===9){a=R(1,9);return T(pick([0,1])?a+"dL＝"+BOX+"mL":a+"00mL＝"+BOX+"dL","",null);}
+  a=R(1,3);return T(a+"L＝"+BOX+"mL",(a*1000)+"mL",a+"L＝□mL");
+};
+/* dL と mL は 上の T では 答えが きまらないので ここで なおす */
+(function(){var f=G.nagasa;G.nagasa=function(){var o=f();
+  if(o.a===""){var m=o.q.match(/^(\d+)(dL|00mL)/);var n=+m[1];
+    if(m[2]==="dL"){o.a=(n*100)+"mL";o.qs=n+"dL＝□mL";}else{o.a=n+"dL";o.qs=n+"00mL＝□dL";}}
+  return o;};})();
+
+function B(q,shiki,ans){return {cls:"text",how:"しきと 答えを 書こう",q:q,qs:q,a:shiki+"<br>答え "+ans};}
+G.bunsho=function(){
+  var t=R(1,10),a,b,c;
+  if(t===1){a=R(18,55);b=R(12,40);return B("色紙を "+a+"まい もって います。"+b+"まい もらいました。ぜんぶで 何まいに なりましたか。",a+"＋"+b+"＝"+(a+b),(a+b)+"まい");}
+  if(t===2){a=R(32,95);b=R(13,a-8);return B("あめが "+a+"こ あります。"+b+"こ くばりました。のこりは 何こですか。",a+"−"+b+"＝"+(a-b),(a-b)+"こ");}
+  if(t===3){a=R(30,90);do{b=R(15,80);}while(b>=a);return B("赤い 花が "+a+"本、白い 花が "+b+"本 さいて います。赤い 花は 白い 花より 何本 多いですか。",a+"−"+b+"＝"+(a-b),(a-b)+"本");}
+  if(t===4){a=R(2,9);b=R(2,9);return B("1ふくろに みかんが "+a+"こずつ 入って います。"+b+"ふくろでは、ぜんぶで 何こですか。",a+"×"+b+"＝"+(a*b),(a*b)+"こ");}
+  if(t===5){a=R(2,6);b=R(3,9);return B(a+"人ずつ すわれる 長いすが "+b+"台 あります。ぜんぶで 何人 すわれますか。",a+"×"+b+"＝"+(a*b),(a*b)+"人");}
+  if(t===6){a=R(3,8)*10+pick([0,5,8]);b=R(1,4)*10+pick([0,5,2]);if(a+b>99)b=10;return B(a+"円の えんぴつと "+b+"円の けしゴムを 買います。あわせて 何円ですか。",a+"＋"+b+"＝"+(a+b),(a+b)+"円");}
+  if(t===7){a=R(25,92);return B("100円 もって います。"+a+"円の おかしを 買うと、のこりは 何円ですか。","100−"+a+"＝"+(100-a),(100-a)+"円");}
+  if(t===8){a=R(20,40);b=R(5,15);c=R(3,18);return B("バスに "+a+"人 のって います。"+b+"人 おりて、"+c+"人 のって きました。今、何人 のって いますか。",a+"−"+b+"＋"+c+"＝"+(a-b+c),(a-b+c)+"人");}
+  if(t===9){a=R(3,9);b=R(2,8);c=R(1,a-1);return B("1はこに "+a+"こ 入った おかしが "+b+"はこと、ばらの おかしが "+c+"こ あります。ぜんぶで 何こですか。",a+"×"+b+"＝"+(a*b)+"、"+(a*b)+"＋"+c+"＝"+(a*b+c),(a*b+c)+"こ");}
+  a=R(2,9);b=R(2,5);return B("赤い テープの 長さは "+a+"cmです。青い テープは その "+b+"ばいの 長さです。青い テープは 何cmですか。",a+"×"+b+"＝"+(a*b),(a*b)+"cm");
+};
+
+/* かん字：前｜ことば｜読み｜後 */
+var K=("今日は|晴れ|はれ|です。;|公園|こうえん|で あそぶ。;|朝|あさ| 早く おきる。;|昼|ひる|ごはんを 食べる。;|夜|よる|に 星を 見る。;"+
+"|春|はる|に 花が さく。;|夏|なつ|休みに 海へ 行く。;|秋|あき|に 虫の 声を 聞く。;|冬|ふゆ|に 雪が ふる。;|兄|あに|と 公園へ 行く。;"+
+"|姉|あね|が 本を 読む。;|弟|おとうと|は 一年生だ。;|妹|いもうと|と 歌を 歌う。;|父|ちち|と 山に のぼる。;|母|はは|と 買いものに 行く。;"+
+"|友|とも|だちと 話す。;|算数|さんすう|の 時間。;|国語|こくご|の 本を 読む。;|教室|きょうしつ|に 入る。;|図工|ずこう|で 絵を かく。;"+
+"|音楽|おんがく|の 時間。;|生活|せいかつ|科の 時間。;|電車|でんしゃ|に のる。;|汽車|きしゃ|が 走る。;|船|ふね|で 海を わたる。;"+
+"池で |魚|さかな|を つる。;|牛|うし|が 草を 食べる。;|馬|うま|が 走る。;|鳥|とり|が 空を とぶ。;小鳥が |鳴く|なく|。;"+
+"|東|ひがし|の 空が 明るい。;|西|にし|に 日が しずむ。;|南|みなみ|の 国へ 行く。;|北|きた|の 風が ふく。;|今週|こんしゅう|の 天気。;"+
+"|毎日|まいにち| 本を 読む。;|日曜日|にちようび|に 出かける。;|午前|ごぜん|九時に 出る。;|午後|ごご|三時に 帰る。;りんごを |半分|はんぶん|に する。;"+
+"紙を |切る|きる|。;|遠い|とおい| 町へ 行く。;家から |近い|ちかい| 店。;|長い|ながい| 道を 歩く。;|強い|つよい| 風が ふく。;"+
+"|弱い|よわい| 雨が ふる。;|広い|ひろい| 野原を 走る。;|新しい|あたらしい| 本を 買う。;|古い|ふるい| お寺に 行く。;|明るい|あかるい| 色の 絵。;"+
+"人が |多い|おおい|。;水が |少ない|すくない|。;|太い|ふとい| 木の えだ。;|細い|ほそい| 道を 通る。;|高い|たかい| 山に のぼる。;"+
+"|楽しい|たのしい| 一日。;|黄色|きいろ|の 花が さく。;|黒い|くろい| 雲が 出る。;|茶色|ちゃいろ|の 犬。;学校から |帰る|かえる|。;"+
+"道を |歩く|あるく|。;よく |考える|かんがえる|。;先生の 話を |聞く|きく|。;手紙を |書く|かく|。;|答え|こたえ|を 書く。;"+
+"|顔|かお|を あらう。;|頭|あたま|を つかう。;|首|くび|が 長い どうぶつ。;大きな |声|こえ|で 話す。;|米|こめ|を とぐ。;"+
+"|麦茶|むぎちゃ|を のむ。;|肉|にく|を 食べる。;|雪|ゆき|で あそぶ。;大きな |岩|いわ|に のぼる。;|池|いけ|に 魚が いる。;"+
+"山と |谷|たに|。;|交番|こうばん|で 道を 聞く。;|市場|いちば|で 魚を 買う。;楽しいと |思う|おもう|。;|計算|けいさん|を する。;"+
+"|親子|おやこ|で 歩く。;|来週|らいしゅう| また 会う。;|同じ|おなじ| 数。;|何回|なんかい|も 読む。;|地図|ちず|を 見る。;"+
+"|元気|げんき|に あいさつする。;|心|こころ|を こめる。;|体|からだ|を うごかす。;|丸い|まるい| 月が 出る。;|三角|さんかく|の 形。;"+
+"|直線|ちょくせん|を 引く。;|点|てん|と 点を 線で つなぐ。;|当番|とうばん|の しごと。;学校の |門|もん|。;|戸|と|を しめる。;"+
+"鳥が |羽|はね|を 広げる。;|毛糸|けいと|で あむ。;山の |里|さと|。;車が |止まる|とまる|。;店で 花を |売る|うる|。;"+
+"弟に 字を |教える|おしえる|。;工作で 船を |作る|つくる|。;友だちに |会う|あう|。;名前を |知る|しる|。;|外|そと|で あそぶ。;"+
+"星の |光|ひかり|。;|一万円|いちまんえん|を 出す。;|八才|はっさい|に なる。;|東京|とうきょう|に 行く。;|野原|のはら|で あそぶ。;"+
+"はっきり |言う|いう|。;|日記|にっき|を 書く。;|自分|じぶん|で やる。;|時間|じかん|を まもる。;父が |会社|かいしゃ|に 行く。;"+
+"|工場|こうじょう|を 見学する。;ごはんを |食べる|たべる|。;星を |数える|かぞえる|。;|前|まえ|を 見て 歩く。;|後ろ|うしろ|を 見る。;"+
+"校ていを |走る|はしる|。;|店|みせ|で パンを 買う。;本を |読む|よむ|。;|歌|うた|を 歌う。;|絵|え|を かく。;"+
+"|家|いえ|に 帰る。;|海|うみ|で およぐ。;|風|かぜ|が ふく。;|星|ほし|が 光る。;白い |雲|くも|。;"+
+"すきな |色|いろ|。;|紙|かみ|を おる。;友だちと |話す|はなす|。;本を |買う|かう|。;学校に |行く|いく|。;"+
+"友だちが |来る|くる|。;はしを |通る|とおる|。;線を |引く|ひく|。;こまが |回る|まわる|。;|一組|いちくみ|の 先生。;"+
+"|画用紙|がようし|に 絵を かく。;|道|みち|を わたる。;お|寺|てら|の かね。;|角|かど|を まがる。;丸い |形|かたち|。;"+
+"|今|いま|、何時ですか。;|何|なに|を 食べますか。;|合計|ごうけい|を 出す。;|矢|や|じるしの 方へ すすむ。;|内がわ|うちがわ|に 入る。;"+
+"|理科|りか|の 本。;|弓|ゆみ|を 引く。;"+
+"|台|だい|の 上に のる。;|原っぱ|はらっぱ|で あそぶ。;右の |方|ほう|へ 行く。;古い |刀|かたな|を 見る。").split(";").map(function(s){var p=s.split("|");return {pre:p[0],w:p[1],y:p[2],post:p[3]};});
+
+var kpool=[];
+function nextK(){if(!kpool.length){kpool=K.slice();for(var i=kpool.length-1;i>0;i--){var j=R(0,i),t=kpool[i];kpool[i]=kpool[j];kpool[j]=t;}}return kpool.pop();}
+G.yomi=function(){var k=nextK();
+  return {cls:"kj",how:"赤い 線の かん字の 読み方を ひらがなで 書こう",q:k.pre+"<u>"+k.w+"</u>"+k.post,qs:k.pre+"「"+k.w+"」"+k.post,a:k.y};};
+G.kaki=function(){var k=nextK();
+  return {cls:"kj",how:"【 】の ことばを かん字で 書こう",q:k.pre+'<span class="kk">【'+k.y+"】</span>"+k.post,qs:k.pre+"【"+k.y+"】"+k.post,a:k.w};};
+
+var NAME={tashi:"たし算の ひっ算",hiki:"ひき算の ひっ算",kuku:"九九",ana:"九九 □に 入る 数",ookii:"大きい 数",tokei:"時こくと 時間",nagasa:"長さ・かさ",bunsho:"文しょうだい",yomi:"かん字の 読み",kaki:"かん字の 書き",mix:"ぜんぶ まぜて"};
+var MIX=["tashi","hiki","kuku","ana","ookii","tokei","nagasa","bunsho","yomi","kaki"];
+var N=10,kind="",qs=[],idx=0,marks=[];
+var $=function(id){return document.getElementById(id);};
+window.__G=G;window.__K=K;
+
+function make(k){
+  var out=[],seen={},guard=0;
+  while(out.length<N&&guard++<400){
+    var kk=k==="mix"?MIX[out.length%MIX.length]:k;
+    var o=G[kk]();
+    if(seen[o.qs])continue;seen[o.qs]=1;out.push(o);
+  }
+  return out;
+}
+function go(id){["home","quiz","check"].forEach(function(s){$(s).classList.toggle("on",s===id);});$(id).scrollTop=0;}
+function start(k){kind=k;qs=make(k);idx=0;marks=qs.map(function(){return false;});draw();go("quiz");}
+function draw(){
+  var o=qs[idx];
+  $("qno").textContent=(idx+1)+" ／ "+qs.length;
+  $("qname").textContent=NAME[kind];
+  $("qhow").textContent=o.how;$("qhow").style.display=o.how?"":"none";
+  $("qbody").className=o.cls;$("qbody").innerHTML=o.q;
+  $("qnote").textContent="紙に "+(idx+1)+"ばんの 答えを 書こう";
+  $("prev").style.visibility=idx?"visible":"hidden";
+  $("next").textContent=idx===qs.length-1?"答えあわせ":"つぎへ";
+}
+function check(){
+  var h="";qs.forEach(function(o,i){
+    h+='<div class="ans"><div class="n">'+(i+1)+'</div><div class="t"><div class="q">'+o.qs+'</div><div class="a hide'+(o.cls==="kj"?" kj":"")+'">'+o.a+'</div></div><button class="m" data-i="'+i+'">○</button></div>';});
+  $("alist").innerHTML=h;$("show").style.display="";score();go("check");
+}
+function score(){var c=marks.filter(Boolean).length;$("score").textContent="丸の 数　"+c+" ／ "+qs.length;}
+function stars(add){var n=+(localStorage.getItem("ninen_stars")||0)+(add||0);if(add)localStorage.setItem("ninen_stars",n);$("stars").textContent="⭐ "+n;}
+function finish(){stars(marks.filter(Boolean).length);marks=marks.map(function(){return false;});}
+
+document.querySelectorAll(".menu button").forEach(function(b){b.addEventListener("click",function(){start(b.dataset.k);});});
+$("next").addEventListener("click",function(){if(idx<qs.length-1){idx++;draw();}else check();});
+$("prev").addEventListener("click",function(){if(idx){idx--;draw();}});
+$("quit").addEventListener("click",function(){go("home");});
+$("show").addEventListener("click",function(){document.querySelectorAll(".ans .a").forEach(function(e){e.classList.remove("hide");});$("show").style.display="none";});
+$("alist").addEventListener("click",function(e){var b=e.target.closest(".m");if(!b)return;var i=+b.dataset.i;marks[i]=!marks[i];b.classList.toggle("ok",marks[i]);score();});
+$("again").addEventListener("click",function(){finish();start(kind);});
+$("tohome").addEventListener("click",function(){finish();go("home");});
+stars(0);
+})();
+</script>
+</body>
+</html>
