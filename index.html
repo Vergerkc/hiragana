@@ -53,7 +53,7 @@
   .btn.g{background:var(--green)} .btn.r{background:var(--red)} .btn.y{background:var(--yellow);color:var(--ink)} .btn.w{background:#b9a98f}
 
   /* なぞる */
-  #tracewrap{position:relative;width:min(92vw,58vh,520px);aspect-ratio:1;background:var(--card);border-radius:24px;box-shadow:0 4px 0 #e8dcc0;overflow:hidden;flex:none}
+  #tracewrap{position:relative;width:min(92vw,58vh,520px);width:min(92vw,calc(100dvh - 340px),520px);aspect-ratio:1;background:var(--card);border-radius:24px;box-shadow:0 4px 0 #e8dcc0;overflow:hidden;flex:none}
   #tracewrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
   #tracehead{display:flex;align-items:center;gap:12px;font:bold 22px var(--kana);margin:2px 0 8px}
   #tracehead span.e{font-size:30px}
@@ -92,7 +92,9 @@
   .gopt svg{width:72%;height:72%}
   #gmsg{height:40px;font:bold 28px var(--ui);margin-top:12px;color:var(--red)}
   #mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:480px;margin-top:8px}
-  .mcard{aspect-ratio:3/4;border:0;border-radius:16px;background:var(--blue);box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:min(13vw,60px);color:transparent;padding:0}
+  .mcard{aspect-ratio:3/4;border:0;border-radius:16px;background:var(--blue);box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:min(13vw,60px);color:var(--ink);padding:0}
+  .mcard span{visibility:hidden}
+  .mcard.open span,.mcard.hit span{visibility:visible}
   .mcard.open,.mcard.hit{background:var(--card);color:var(--ink);box-shadow:0 4px 0 #e8dcc0}
   .mcard.hit{background:#d9f5d0}
   #mmsg{height:40px;font:bold 26px var(--ui);margin:12px 0 6px;color:var(--red)}
@@ -376,7 +378,7 @@ $("homebtn").onclick = () => show("home");
 // ── えあわせ ──
 let mopen = [], mleft = 0, mbusy = false;
 function newMemory(){ const pics = shuffle(Object.values(CATS).flat()).slice(0,6), cards = shuffle(pics.concat(pics)); const box = $("mgrid"); box.innerHTML = ""; mopen = []; mleft = 6; mbusy = false; $("mmsg").textContent = "おなじ えを さがそう";
-  cards.forEach(c => { const b = document.createElement("button"); b.className = "mcard"; b.textContent = c[0]; b.onclick = () => flip(b,c); box.appendChild(b); }); say("おなじ えを さがそう"); }
+  cards.forEach(c => { const b = document.createElement("button"); b.className = "mcard"; const sp = document.createElement("span"); sp.textContent = c[0]; b.appendChild(sp); b.onclick = () => flip(b,c); box.appendChild(b); }); say("おなじ えを さがそう"); }
 function flip(b,c){ if(mbusy || b.classList.contains("open") || b.classList.contains("hit")) return; b.classList.add("open"); mopen.push([b,c]);
   if(mopen.length<2){ say(c[1]); return; }
   const [x,y] = mopen; mopen = [];

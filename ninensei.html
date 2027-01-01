@@ -76,6 +76,7 @@
   .ans .m.ok{border-color:var(--red);color:var(--red)}
   #score{font:bold 22px var(--ui);margin:10px 0 2px}
   svg.clock{width:min(60vw,230px);height:auto}
+  .ans .q svg.clock{display:block;width:96px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -412,7 +413,7 @@ function draw(){
 }
 function check(){
   var h="";qs.forEach(function(o,i){
-    h+='<div class="ans"><div class="n">'+(i+1)+'</div><div class="t"><div class="q">'+o.qs+'</div><div class="a hide'+(o.cls==="kj"?" kj":"")+'">'+o.a+'</div></div><button class="m" data-i="'+i+'">○</button></div>';});
+    h+='<div class="ans"><div class="n">'+(i+1)+'</div><div class="t"><div class="q">'+o.qs+(o.q.indexOf('<svg class="clock"')===0?o.q:'')+'</div><div class="a hide'+(o.cls==="kj"?" kj":"")+'">'+o.a+'</div></div><button class="m" data-i="'+i+'">○</button></div>';});
   $("alist").innerHTML=h;$("show").style.display="";score();go("check");
 }
 function score(){var c=marks.filter(Boolean).length;$("score").textContent="まるの かず　"+c+" ／ "+qs.length;}
